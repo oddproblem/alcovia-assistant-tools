@@ -10,6 +10,7 @@ MAX_RESCHEDULES_PER_MONTH = 3      # F017 (F002 said 2); every move counts
 DAY_START = time(9, 0)             # assumption: no sessions before 9 AM IST
 DAY_END = time(21, 0)              # assumption: sessions end by 9 PM IST
 WORKSHOP = (time(11, 0), time(13, 0))  # F009: 2nd and 4th Saturday
+MAX_AHEAD = timedelta(days=90)     # assumption: no moving a session months away
 
 
 def in_winter_break(d: date) -> bool:
@@ -60,6 +61,8 @@ def check_reschedule(store: Store, session: dict, student: dict, new_start: date
         raise ToolError("invalid_request", "The session is already at that time.")
     if new_start - now < NOTICE:
         raise ToolError("invalid_request", "The new time must be at least 12 hours from now.")
+    if new_start - now > MAX_AHEAD:
+        raise ToolError("invalid_request", "The new time must be within 90 days from now.")
 
     local = new_start.astimezone(IST)
     end = local + timedelta(minutes=session["duration_min"])

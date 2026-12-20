@@ -5,6 +5,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
+from starlette.exceptions import HTTPException
 
 from .access import resolve_caller
 from .errors import HTTP_STATUS, ToolError
@@ -24,6 +25,19 @@ def create_app(data_dir=None, log_path=None) -> FastAPI:
 
     def error(err: ToolError) -> JSONResponse:
         return JSONResponse(err.body(), status_code=HTTP_STATUS[err.code])
+
+    # Even a wrong path or an unexpected crash answers in the brief's error shape.
+    @app.exception_handler(HTTPException)
+    async def http_error(request: Request, exc: HTTPException):
+        code = "not_found" if exc.status_code == 404 else "invalid_request"
+        body = ToolError(code, f"{request.method} {request.url.path}: {exc.detail}. "
+                               "Use POST /tools/<name>, GET /tools or POST /reset.").body()
+        return JSONResponse(body, status_code=exc.status_code)
+
+    @app.exception_handler(Exception)
+    async def crash(request: Request, exc: Exception):
+        body = ToolError("invalid_request", "The service could not handle this request.").body()
+        return JSONResponse(body, status_code=500)
 
     @app.get("/tools")
     def list_tools():

@@ -74,3 +74,9 @@ def test_missing_required_argument(call):
 
 def test_bad_status_value(call):
     err(call("list_sessions", "ST001", "teen", student_id="ST001", status="cancelled"), "invalid_request")
+
+
+def test_wrong_path_and_method_still_use_the_error_shape(client):
+    for method, path in (("get", "/nope"), ("get", "/tools/list_students"), ("post", "/tools")):
+        body = getattr(client, method)(path).json()
+        assert body["ok"] is False and body["error"]["code"] in ("not_found", "invalid_request")

@@ -222,7 +222,7 @@ TOOLS = [
          "Move one scheduled session to a new start time. This changes a real family's week: only call it "
          "after the user has confirmed the exact new date and time. The session keeps its mentor and length "
          "(45 min). Rules (refused with invalid_request and the reason): the session must be scheduled and "
-         "in the future, at least 12 hours away; the new time must be at least 12 hours from now, start at "
+         "in the future, at least 12 hours away; the new time must be 12 hours to 90 days from now, start at "
          "9 AM IST or later and end by 9 PM IST, not fall in the winter break (30 Dec to 3 Jan) or the "
          "Saturday workshop (2nd and 4th Saturday, 11 AM to 1 PM), and not clash with the student's or "
          "mentor's other sessions; a student can move at most 3 sessions a month. If refused, tell the user "

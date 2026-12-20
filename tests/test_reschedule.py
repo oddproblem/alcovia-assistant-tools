@@ -68,6 +68,8 @@ def test_session_starting_within_12_hours_cannot_move(call):
     ("2026-12-28T20:30:00+05:30", "9 PM"),       # would end at 21:15
     ("2026-12-26T11:30:00+05:30", "workshop"),   # 4th Saturday
     ("2026-12-29T16:30:00+05:30", "already at that time"),
+    ("2027-06-01T17:00:00+05:30", "90 days"),
+    ("9999-12-31T23:30:00+05:30", "90 days"),
 ])
 def test_new_times_that_are_refused(call, when, why):
     assert why in err(move(call, "S005", when), "invalid_request")
