@@ -4,7 +4,7 @@ import re
 
 import pytest
 
-from conftest import err, ok
+from conftest import actions, err, ok
 
 READ_TOOLS = ["get_roadmap", "list_sessions", "get_progress"]
 
@@ -124,6 +124,6 @@ def test_parent_cannot_escalate_or_log_for_another_family(call):
     err(call("log_feedback", "P001", "parent", student_id="ST002", text="Great sessions"), "forbidden")
 
 
-def test_refused_action_writes_nothing(call, log_path):
+def test_refused_action_writes_nothing(call, db_path):
     call("reschedule_session", "P014", "parent", session_id="S001", new_datetime="2026-12-28T17:30:00+05:30")
-    assert not log_path.exists() or log_path.read_text() == ""
+    assert actions(db_path) == []

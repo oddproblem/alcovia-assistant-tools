@@ -1,0 +1,10 @@
+{
+  "notice_hours": 12,
+  "max_reschedules_per_month": 3,
+  "day_start": "09:00",
+  "day_end": "21:00",
+  "max_days_ahead": 90,
+  "winter_break": { "from": "12-30", "to": "01-03" },
+  "workshop": { "saturdays_of_month": [2, 4], "from": "11:00", "to": "13:00" },
+  "confirmation_minutes": 10
+}

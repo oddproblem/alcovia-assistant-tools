@@ -397,5 +397,40 @@
     "date": "2026-12-18",
     "text": "'Build the first prototype' is still pending; not submitted yet.",
     "logged_by": "C01"
+  },
+  {
+    "log_id": "L101",
+    "student_id": "ST016",
+    "date": "2026-12-15",
+    "text": "Test entry: finished the weekly task.",
+    "logged_by": "C04"
+  },
+  {
+    "log_id": "L102",
+    "student_id": "ST017",
+    "date": "2026-12-15",
+    "text": "Test entry: finished the weekly task.",
+    "logged_by": "C05"
+  },
+  {
+    "log_id": "L103",
+    "student_id": "ST018",
+    "date": "2026-12-15",
+    "text": "Test entry: finished the weekly task.",
+    "logged_by": "C06"
+  },
+  {
+    "log_id": "L104",
+    "student_id": "ST019",
+    "date": "2026-12-15",
+    "text": "Test entry: finished the weekly task.",
+    "logged_by": "C04"
+  },
+  {
+    "log_id": "L105",
+    "student_id": "ST020",
+    "date": "2026-12-15",
+    "text": "Test entry: finished the weekly task.",
+    "logged_by": "C05"
   }
 ]

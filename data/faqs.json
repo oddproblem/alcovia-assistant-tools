@@ -129,6 +129,7 @@
   },
   {
     "faq_id": "F017",
+    "supersedes": "F002",
     "question": "How do I reschedule a session?",
     "answer": "Sessions can be rescheduled with at least 12 hours' notice. Each student can reschedule up to 3 sessions a month.",
     "category": "sessions",
@@ -137,6 +138,7 @@
   },
   {
     "faq_id": "F018",
+    "supersedes": "F003",
     "question": "What is the refund policy?",
     "answer": "A pro-rata refund is available within 14 days of the programme start date. No refunds after that.",
     "category": "payments",

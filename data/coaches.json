@@ -34,5 +34,32 @@
       "ST013",
       "ST015"
     ]
+  },
+  {
+    "coach_id": "C04",
+    "name": "Test Coach Jaya",
+    "email": "jaya@example.com",
+    "student_ids": [
+      "ST016",
+      "ST019"
+    ]
+  },
+  {
+    "coach_id": "C05",
+    "name": "Test Coach Kabir",
+    "email": "kabir@example.com",
+    "student_ids": [
+      "ST017",
+      "ST020"
+    ]
+  },
+  {
+    "coach_id": "C06",
+    "name": "Test Coach Leela",
+    "email": "leela@example.com",
+    "student_ids": [
+      "ST018",
+      "ST021"
+    ]
   }
 ]

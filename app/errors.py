@@ -5,12 +5,15 @@ HTTP_STATUS = {
     "forbidden": 403,
     "not_found": 404,
     "needs_clarification": 409,
+    "rate_limited": 429,
+    "internal_error": 500,
 }
 
 
 class ToolError(Exception):
     def __init__(self, code: str, message: str):
-        assert code in HTTP_STATUS, code
+        if code not in HTTP_STATUS:
+            raise ValueError(f"unknown error code: {code}")
         super().__init__(message)
         self.code = code
         self.message = message

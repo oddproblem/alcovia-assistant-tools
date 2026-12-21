@@ -1,10 +1,8 @@
 """reschedule_session: the one tool that changes a family's week. "Now" is Mon 21 Dec 10:00 IST."""
-import json
-
 import pytest
 
 from app.main import create_app
-from conftest import err, ok
+from conftest import actions, err, ok
 
 
 def move(call, session_id, when, caller=("P014", "parent")):
@@ -16,12 +14,12 @@ def start_of(call, session_id, student, caller=("C02", "coach")):
     return next(s for s in sessions if s["session_id"] == session_id)["start"]
 
 
-def test_move_shows_in_later_calls_and_is_logged(call, log_path):
+def test_move_shows_in_later_calls_and_is_logged(call, db_path):
     session = ok(move(call, "S005", "2026-12-28T17:30:00+05:30"))["session"]
     assert session["start"] == "2026-12-28T17:30:00+05:30"
     upcoming = ok(call("list_sessions", "P014", "parent", student_id="ST014", status="upcoming"))["sessions"]
     assert [s["session_id"] for s in upcoming] == ["S067", "S005"]  # re-sorted by the new time
-    entry = json.loads(log_path.read_text().splitlines()[0])
+    entry = actions(db_path)[0]
     assert entry["tool"] == "reschedule_session" and entry["caller_id"] == "P014"
     assert entry["result"]["start"] == "2026-12-28T17:30:00+05:30"
 
@@ -121,17 +119,17 @@ def test_refused_move_changes_nothing(call):
     assert start_of(call, "S005", "ST014") == "2026-12-29T16:30:00+05:30"
 
 
-def test_reset_restores_data_and_clears_log(client, call, log_path):
+def test_reset_restores_data_and_clears_log(client, call, db_path):
     ok(move(call, "S005", "2026-12-28T17:30:00+05:30"))
     assert client.post("/reset").json()["ok"] is True
     assert start_of(call, "S005", "ST014") == "2026-12-29T16:30:00+05:30"
-    assert log_path.read_text() == ""
+    assert actions(db_path) == []
 
 
-def test_moves_survive_a_restart(call, log_path):
+def test_moves_survive_a_restart(call, db_path):
     from fastapi.testclient import TestClient
     ok(move(call, "S005", "2026-12-28T17:30:00+05:30"))
-    restarted = TestClient(create_app(log_path=log_path))
+    restarted = TestClient(create_app(db_path=db_path))
     body = restarted.post("/tools/list_sessions", json={
         "caller_id": "P014", "role": "parent", "args": {"student_id": "ST014", "status": "upcoming"}}).json()
     assert "2026-12-28T17:30:00+05:30" in [s["start"] for s in body["data"]["sessions"]]

@@ -1,3 +1,6 @@
+import json
+import sqlite3
+
 import pytest
 from fastapi.testclient import TestClient
 
@@ -5,13 +8,13 @@ from app.main import create_app
 
 
 @pytest.fixture
-def log_path(tmp_path):
-    return tmp_path / "actions_log.jsonl"
+def db_path(tmp_path):
+    return tmp_path / "alcovia.db"
 
 
 @pytest.fixture
-def client(log_path):
-    return TestClient(create_app(log_path=log_path))
+def client(db_path):
+    return TestClient(create_app(db_path=db_path))
 
 
 @pytest.fixture
@@ -21,6 +24,15 @@ def call(client):
         r = client.post(f"/tools/{tool}", json={"caller_id": caller_id, "role": role, "args": args})
         return r.status_code, r.json()
     return _call
+
+
+def actions(db_path):
+    """The recorded actions, oldest first."""
+    conn = sqlite3.connect(db_path)
+    conn.row_factory = sqlite3.Row
+    rows = [dict(r) for r in conn.execute("SELECT * FROM actions ORDER BY id")]
+    conn.close()
+    return [{**r, "args": json.loads(r["args"]), "result": json.loads(r["result"])} for r in rows]
 
 
 def ok(result):

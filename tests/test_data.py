@@ -99,7 +99,8 @@ def test_day_first_dates_are_parsed(call):
 
 
 def test_progress_sorted_and_range_inclusive(call):
-    entries = ok(call("get_progress", "C01", "coach", student_id="ST002", **{"from": "2026-12-07", "to": "2026-12-17"}))["entries"]
+    window = {"from": "2026-12-07", "to": "2026-12-17"}
+    entries = ok(call("get_progress", "C01", "coach", student_id="ST002", **window))["entries"]
     assert [e["log_id"] for e in entries] == ["L005", "L006"]
 
 

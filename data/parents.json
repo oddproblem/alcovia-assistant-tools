@@ -134,5 +134,36 @@
     ],
     "phone": "+91-90000-20015",
     "email": "mou.banerjee@example.com"
+  },
+  {
+    "parent_id": "P016",
+    "name": "Test Parent Gita",
+    "student_ids": [
+      "ST016",
+      "ST017"
+    ],
+    "phone": "+91-90000-20016",
+    "email": "gita@example.com"
+  },
+  {
+    "parent_id": "P017",
+    "name": "Test Parent Harish",
+    "student_ids": [
+      "ST018",
+      "ST019"
+    ],
+    "phone": "+91-90000-20017",
+    "email": "harish@example.com"
+  },
+  {
+    "parent_id": "P018",
+    "name": "Test Parent Indu",
+    "student_ids": [
+      "ST019",
+      "ST020",
+      "ST021"
+    ],
+    "phone": "+91-90000-20018",
+    "email": "indu@example.com"
   }
 ]

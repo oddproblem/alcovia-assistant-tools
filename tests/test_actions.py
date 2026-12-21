@@ -1,7 +1,5 @@
 """escalate_to_coach and log_feedback."""
-import json
-
-from conftest import err, ok
+from conftest import actions, err, ok
 
 SUMMARY = "Parent asked to move sessions to weekday evenings after 6 PM."
 
@@ -30,17 +28,17 @@ def test_escalation_needs_reason_and_a_real_summary(call):
         "invalid_request")
 
 
-def test_escalation_is_logged(call, log_path):
+def test_escalation_is_logged(call, db_path):
     ok(call("escalate_to_coach", "P009", "parent", student_id="ST009", reason="mentor_change", summary=SUMMARY))
-    entry = json.loads(log_path.read_text().splitlines()[-1])
+    entry = actions(db_path)[-1]
     assert entry["tool"] == "escalate_to_coach" and entry["args"]["summary"] == SUMMARY
 
 
-def test_feedback_ids_are_unique_and_logged(call, log_path):
+def test_feedback_ids_are_unique_and_logged(call, db_path):
     a = ok(call("log_feedback", "ST010", "teen", student_id="ST010", text="The workshop was too fast."))["feedback"]
     b = ok(call("log_feedback", "P010", "parent", student_id="ST010", text="Loved the last session."))["feedback"]
     assert a["feedback_id"] != b["feedback_id"]
-    assert len(log_path.read_text().splitlines()) == 2
+    assert len(actions(db_path)) == 2
 
 
 def test_feedback_defaults_to_the_only_student(call):

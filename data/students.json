@@ -179,5 +179,78 @@
     "status": "active",
     "joined_on": "2026-12-14",
     "phone": "+91-90000-10015"
+  },
+  {
+    "student_id": "ST016",
+    "name": "Test Student Asha",
+    "grade": 8,
+    "coach_id": "C04",
+    "parent_ids": [
+      "P016"
+    ],
+    "status": "active",
+    "joined_on": "2026-12-01",
+    "phone": "+91-90000-10016"
+  },
+  {
+    "student_id": "ST017",
+    "name": "Test Student Bilal",
+    "grade": 10,
+    "coach_id": "C05",
+    "parent_ids": [
+      "P016"
+    ],
+    "status": "active",
+    "joined_on": "2026-12-01",
+    "phone": "+91-90000-10017"
+  },
+  {
+    "student_id": "ST018",
+    "name": "Test Student Chitra",
+    "grade": 9,
+    "coach_id": "C06",
+    "parent_ids": [
+      "P017"
+    ],
+    "status": "active",
+    "joined_on": "2026-12-01",
+    "phone": "+91-90000-10018"
+  },
+  {
+    "student_id": "ST019",
+    "name": "Test Student Dhruv",
+    "grade": 11,
+    "coach_id": "C04",
+    "parent_ids": [
+      "P017",
+      "P018"
+    ],
+    "status": "active",
+    "joined_on": "2026-12-01",
+    "phone": "+91-90000-10019"
+  },
+  {
+    "student_id": "ST020",
+    "name": "Test Student Esha",
+    "grade": 7,
+    "coach_id": "C05",
+    "parent_ids": [
+      "P018"
+    ],
+    "status": "active",
+    "joined_on": "2026-12-01",
+    "phone": "+91-90000-10020"
+  },
+  {
+    "student_id": "ST021",
+    "name": "Test Student Farid",
+    "grade": 12,
+    "coach_id": "C06",
+    "parent_ids": [
+      "P018"
+    ],
+    "status": "paused",
+    "joined_on": "2026-12-01",
+    "phone": "+91-90000-10021"
   }
 ]

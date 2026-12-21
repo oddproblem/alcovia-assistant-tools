@@ -844,5 +844,155 @@
         ]
       }
     ]
+  },
+  {
+    "student_id": "ST016",
+    "updated_at": "2026-12-10",
+    "goals": [
+      {
+        "goal_id": "ST016-G1",
+        "title": "Public speaking",
+        "milestones": [
+          {
+            "milestone_id": "ST016-G1-M1",
+            "title": "Pick a topic",
+            "status": "done",
+            "due_date": "2026-12-05"
+          },
+          {
+            "milestone_id": "ST016-G1-M2",
+            "title": "Write a plan",
+            "status": "in_progress",
+            "due_date": "2027-01-15"
+          },
+          {
+            "milestone_id": "ST016-G1-M3",
+            "title": "Present the result",
+            "status": "not_started",
+            "due_date": "2027-03-01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "student_id": "ST017",
+    "updated_at": "2026-12-10",
+    "goals": [
+      {
+        "goal_id": "ST017-G1",
+        "title": "Build an app",
+        "milestones": [
+          {
+            "milestone_id": "ST017-G1-M1",
+            "title": "Pick a topic",
+            "status": "done",
+            "due_date": "2026-12-05"
+          },
+          {
+            "milestone_id": "ST017-G1-M2",
+            "title": "Write a plan",
+            "status": "in_progress",
+            "due_date": "2027-01-15"
+          },
+          {
+            "milestone_id": "ST017-G1-M3",
+            "title": "Present the result",
+            "status": "not_started",
+            "due_date": "2027-03-01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "student_id": "ST018",
+    "updated_at": "2026-12-10",
+    "goals": [
+      {
+        "goal_id": "ST018-G1",
+        "title": "Science project",
+        "milestones": [
+          {
+            "milestone_id": "ST018-G1-M1",
+            "title": "Pick a topic",
+            "status": "done",
+            "due_date": "2026-12-05"
+          },
+          {
+            "milestone_id": "ST018-G1-M2",
+            "title": "Write a plan",
+            "status": "in_progress",
+            "due_date": "2027-01-15"
+          },
+          {
+            "milestone_id": "ST018-G1-M3",
+            "title": "Present the result",
+            "status": "not_started",
+            "due_date": "2027-03-01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "student_id": "ST019",
+    "updated_at": "2026-12-10",
+    "goals": [
+      {
+        "goal_id": "ST019-G1",
+        "title": "Career exploration",
+        "milestones": [
+          {
+            "milestone_id": "ST019-G1-M1",
+            "title": "Pick a topic",
+            "status": "done",
+            "due_date": "2026-12-05"
+          },
+          {
+            "milestone_id": "ST019-G1-M2",
+            "title": "Write a plan",
+            "status": "in_progress",
+            "due_date": "2027-01-15"
+          },
+          {
+            "milestone_id": "ST019-G1-M3",
+            "title": "Present the result",
+            "status": "not_started",
+            "due_date": "2027-03-01"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "student_id": "ST021",
+    "updated_at": "2026-12-10",
+    "goals": [
+      {
+        "goal_id": "ST021-G1",
+        "title": "Entrepreneurship",
+        "milestones": [
+          {
+            "milestone_id": "ST021-G1-M1",
+            "title": "Pick a topic",
+            "status": "done",
+            "due_date": "2026-12-05"
+          },
+          {
+            "milestone_id": "ST021-G1-M2",
+            "title": "Write a plan",
+            "status": "in_progress",
+            "due_date": "2027-01-15"
+          },
+          {
+            "milestone_id": "ST021-G1-M3",
+            "title": "Present the result",
+            "status": "not_started",
+            "due_date": "2027-03-01"
+          }
+        ]
+      }
+    ]
   }
 ]

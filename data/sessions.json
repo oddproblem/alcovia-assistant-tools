@@ -826,5 +826,77 @@
     "status": "completed",
     "internal_note": "Good session. Needs to speak up more.",
     "summary_for_family": "Worked on the project plan and next milestones."
+  },
+  {
+    "session_id": "S101",
+    "student_id": "ST016",
+    "mentor_id": "M91",
+    "mentor_name": "Test Mentor Mira",
+    "type": "mentor_1on1",
+    "start": "2026-12-23T17:00:00+05:30",
+    "duration_min": 45,
+    "status": "scheduled",
+    "internal_note": "",
+    "summary_for_family": ""
+  },
+  {
+    "session_id": "S102",
+    "student_id": "ST017",
+    "mentor_id": "M92",
+    "mentor_name": "Test Mentor Nitin",
+    "type": "mentor_1on1",
+    "start": "2026-12-24T16:00:00+05:30",
+    "duration_min": 45,
+    "status": "scheduled",
+    "internal_note": "",
+    "summary_for_family": ""
+  },
+  {
+    "session_id": "S103",
+    "student_id": "ST018",
+    "mentor_id": "M93",
+    "mentor_name": "Test Mentor Omar",
+    "type": "mentor_1on1",
+    "start": "2026-12-28T18:00:00+05:30",
+    "duration_min": 45,
+    "status": "scheduled",
+    "internal_note": "",
+    "summary_for_family": ""
+  },
+  {
+    "session_id": "S104",
+    "student_id": "ST019",
+    "mentor_id": "M91",
+    "mentor_name": "Test Mentor Mira",
+    "type": "mentor_1on1",
+    "start": "2026-12-29T17:00:00+05:30",
+    "duration_min": 45,
+    "status": "scheduled",
+    "internal_note": "",
+    "summary_for_family": ""
+  },
+  {
+    "session_id": "S105",
+    "student_id": "ST020",
+    "mentor_id": "M92",
+    "mentor_name": "Test Mentor Nitin",
+    "type": "mentor_1on1",
+    "start": "2027-01-06T17:30:00+05:30",
+    "duration_min": 45,
+    "status": "scheduled",
+    "internal_note": "",
+    "summary_for_family": ""
+  },
+  {
+    "session_id": "S106",
+    "student_id": "ST016",
+    "mentor_id": "M91",
+    "mentor_name": "Test Mentor Mira",
+    "type": "mentor_1on1",
+    "start": "2026-12-14T17:00:00+05:30",
+    "duration_min": 45,
+    "status": "completed",
+    "internal_note": "Test private note: needs confidence.",
+    "summary_for_family": "Practised a two-minute talk."
   }
 ]
